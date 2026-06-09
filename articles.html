@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部文章 · KnowledgeBase</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">
+        <span class="logo-icon"></span>
+        <span class="logo-text">KnowledgeBase</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">首页</a></li>
+        <li><a href="articles.html" class="nav-link active">文章</a></li>
+        <li><a href="tags.html" class="nav-link">标签</a></li>
+        <li><a href="about.html" class="nav-link">关于</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="searchBtn" title="搜索">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="btn-icon" id="editModeBtn" title="编辑模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" placeholder="搜索文章、标签..." id="searchInput" autocomplete="off">
+      <button class="search-close" id="searchClose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- 页头 -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title fade-up">全部文章</h1>
+      <p class="page-desc fade-up delay-1">浏览所有技术方案、调研报告与使用心得</p>
+    </div>
+  </div>
+
+  <!-- 筛选 + 列表 -->
+  <div class="container" style="padding-top:32px;padding-bottom:80px">
+    <!-- 标签筛选 -->
+    <div class="tags-filter fade-up" id="tagsFilter" style="margin-bottom:24px"></div>
+    <!-- 文章列表 -->
+    <div class="articles-grid" id="articlesGrid"></div>
+  </div>
+
+  <!-- FAB -->
+  <div class="fab-group" id="fabGroup" style="display:none">
+    <button class="fab fab-add" id="fabAdd" title="新增文章">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </div>
+
+  <!-- 新增文章弹窗 -->
+  <div class="modal-overlay" id="addArticleModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>新增文章</h3>
+        <button class="modal-close" id="closeAddModal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>标题</label><input type="text" id="newTitle" placeholder="文章标题"></div>
+        <div class="form-group"><label>摘要</label><input type="text" id="newSummary" placeholder="一句话描述"></div>
+        <div class="form-group"><label>标签（逗号分隔）</label><input type="text" id="newTags" placeholder="技术, 方案, 调研"></div>
+        <div class="form-group"><label>内容（Markdown）</label><textarea id="newContent" rows="8" placeholder="## 标题&#10;&#10;正文内容..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelAddModal">取消</button>
+        <button class="btn-primary" id="confirmAddArticle">发布文章</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">KnowledgeBase</span>
+      <span class="footer-copy">© 2026 · 知识沉淀，持续成长</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/autoformat.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章详情 · KnowledgeBase</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- 导航 -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">
+        <span class="logo-icon"></span>
+        <span class="logo-text">KnowledgeBase</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">首页</a></li>
+        <li><a href="articles.html" class="nav-link active">文章</a></li>
+        <li><a href="tags.html" class="nav-link">标签</a></li>
+        <li><a href="about.html" class="nav-link">关于</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="searchBtn" title="搜索">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="btn-icon" id="editModeBtn" title="编辑模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 搜索 -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" placeholder="搜索文章、标签..." id="searchInput" autocomplete="off">
+      <button class="search-close" id="searchClose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- 阅读进度条 -->
+  <div class="toc-progress"><div class="toc-progress-bar" id="progressBar"></div></div>
+
+  <!-- 文章内容 -->
+  <main class="article-detail page-enter" id="articleDetail">
+    <!-- 动态填充 -->
+  </main>
+
+  <!-- 编辑浮动工具栏 -->
+  <div class="edit-float-bar hidden" id="editFloatBar">
+    <button class="efb-btn edit" id="efbEdit">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      编辑内容
+    </button>
+    <div class="efb-divider"></div>
+    <button class="efb-btn add" id="efbAddBlock">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      添加段落
+    </button>
+    <div class="efb-divider"></div>
+    <button class="efb-btn delete" id="efbDelete">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      删除文章
+    </button>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="modal-overlay" id="editArticleModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>编辑文章</h3>
+        <button class="modal-close" id="closeEditModal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>标题</label>
+          <input type="text" id="editTitle" placeholder="文章标题">
+        </div>
+        <div class="form-group">
+          <label>摘要</label>
+          <input type="text" id="editSummary" placeholder="一句话描述">
+        </div>
+        <div class="form-group">
+          <label>标签（逗号分隔）</label>
+          <input type="text" id="editTags" placeholder="技术, 方案, 调研">
+        </div>
+        <div class="form-group">
+          <label>内容（Markdown）</label>
+          <textarea id="editContent" rows="14" placeholder="Markdown 内容..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelEditModal">取消</button>
+        <button class="btn-primary" id="confirmEdit">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加段落弹窗 -->
+  <div class="modal-overlay" id="addBlockModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>添加段落</h3>
+        <button class="modal-close" id="closeAddBlock">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>段落内容（Markdown）</label>
+          <textarea id="blockContent" rows="10" placeholder="## 新章节标题&#10;&#10;内容..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelAddBlock">取消</button>
+        <button class="btn-primary" id="confirmAddBlock">添加</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">KnowledgeBase</span>
+      <span class="footer-copy">© 2026 · 知识沉淀，持续成长</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/autoformat.js"></script>
+  <script src="js/article.js"></script>
+</body>
+</html>
